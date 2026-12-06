@@ -39,6 +39,10 @@
   </script>
 
   <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     body {
       background-color: #FAF7F2;
       color: #141413;
@@ -46,16 +50,251 @@
       overflow-x: hidden;
     }
 
-    /* Animaciones de aparición suave */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    /* ==================== BARRA DE PROGRESO DE LECTURA ==================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #B85D3B, #D4A351, #F5D28C);
+      z-index: 60;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 10px rgba(212, 163, 81, 0.6);
     }
 
-    .reveal.active {
+    /* ==================== NAVBAR DINÁMICA ==================== */
+    header.scrolled {
+      background-color: rgba(20, 20, 19, 0.98);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      border-bottom-color: rgba(212, 163, 81, 0.2);
+    }
+
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #D4A351;
+      transition: width 0.3s var(--ease-out-expo);
+      border-radius: 999px;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active-nav::after {
+      width: 100%;
+    }
+
+    .nav-link.active-nav {
+      color: #D4A351;
+    }
+
+    /* ==================== REVELADOS PROFESIONALES AL HACER SCROLL ==================== */
+    .reveal,
+    .reveal-up,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+      opacity: 0;
+      transition:
+        opacity 0.85s var(--ease-out-expo),
+        transform 0.85s var(--ease-out-expo),
+        filter 0.85s var(--ease-out-expo);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal,
+    .reveal-up {
+      transform: translate3d(0, 36px, 0);
+    }
+
+    .reveal-left {
+      transform: translate3d(-40px, 0, 0);
+    }
+
+    .reveal-right {
+      transform: translate3d(40px, 0, 0);
+    }
+
+    .reveal-scale {
+      transform: scale(0.92) translate3d(0, 20px, 0);
+    }
+
+    .reveal.active,
+    .reveal-up.active,
+    .reveal-left.active,
+    .reveal-right.active,
+    .reveal-scale.active {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ==================== ANIMACIONES DEL HERO ==================== */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0);
+      }
+      50% {
+        transform: translate3d(0, -12px, 0);
+      }
+    }
+
+    @keyframes orbDrift {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-18px, 16px, 0) scale(1.08);
+      }
+    }
+
+    .hero-enter {
+      opacity: 0;
+      animation: heroFadeUp 0.9s var(--ease-out-expo) forwards;
+      animation-delay: var(--hero-delay, 0ms);
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-orb {
+      animation: orbDrift 11s ease-in-out infinite;
+    }
+
+    /* ==================== MICRO-INTERACCIONES ==================== */
+    /* Brillo suave en botones principales */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+      );
+      transition: left 0.65s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .btn-shine:hover::before {
+      left: 140%;
+    }
+
+    /* Elevación premium en tarjetas */
+    .card-lift {
+      transition:
+        transform 0.4s var(--ease-out-expo),
+        box-shadow 0.4s var(--ease-out-expo),
+        border-color 0.3s ease;
+    }
+
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px -16px rgba(20, 20, 19, 0.16);
+    }
+
+    .card-lift:hover .card-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .card-icon {
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .product-svg {
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .product-card:hover .product-svg {
+      transform: scale(1.08) translateY(-4px);
+    }
+
+    /* Pulso suave al cambiar valores del cotizador */
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .value-pop {
+      animation: valuePop 0.28s var(--ease-out-expo);
+    }
+
+    /* Animación del modal de ficha técnica */
+    #spec-modal {
+      transition: opacity 0.28s ease;
+    }
+
+    #spec-modal-card {
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.28s ease;
+      transform: translateY(16px) scale(0.96);
+      opacity: 0;
+    }
+
+    #spec-modal.modal-open #spec-modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Widget WhatsApp animado */
+    @keyframes waPulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    .wa-pulse {
+      animation: waPulseRing 2.6s infinite;
+    }
+
+    @keyframes widgetPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .widget-open {
+      animation: widgetPop 0.3s var(--ease-out-expo) forwards;
     }
 
     /* Textura sutil de puntos dorados para fondos oscuros */
@@ -88,14 +327,30 @@
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
+      transform: scale(1.15);
+    }
+
+    /* Respeto por usuarios que prefieren movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .hero-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body class="antialiased selection:bg-semolina selection:text-charcoal">
 
+  <!-- Barra dorada de progreso al bajar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <!-- ==================== STICKY NAVBAR ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-charcoal/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Logo KINEKITA (Navbar) -->
@@ -105,63 +360,63 @@
 
         <!-- Navegación Desktop -->
         <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
-          <a href="#inicio" class="hover:text-semolina transition-colors">Inicio</a>
-          <a href="#catalogo" class="hover:text-semolina transition-colors">Catálogo</a>
-          <a href="#beneficios" class="hover:text-semolina transition-colors">Beneficios</a>
-          <a href="#cotizador" class="hover:text-semolina transition-colors">Cotizador B2B</a>
-          <a href="#logistica" class="hover:text-semolina transition-colors">Logística</a>
-          <a href="#contacto" class="bg-semolina text-charcoal hover:bg-semolinaDark px-5 py-2.5 rounded-full font-bold transition-all shadow-lg shadow-semolina/20">
+          <a href="#inicio" class="nav-link active-nav hover:text-semolina transition-colors">Inicio</a>
+          <a href="#catalogo" class="nav-link hover:text-semolina transition-colors">Catálogo</a>
+          <a href="#beneficios" class="nav-link hover:text-semolina transition-colors">Beneficios</a>
+          <a href="#cotizador" class="nav-link hover:text-semolina transition-colors">Cotizador B2B</a>
+          <a href="#logistica" class="nav-link hover:text-semolina transition-colors">Logística</a>
+          <a href="#contacto" class="btn-shine bg-semolina text-charcoal hover:bg-semolinaDark px-5 py-2.5 rounded-full font-bold transition-all shadow-lg shadow-semolina/20 hover:-translate-y-0.5">
             Solicitar Muestra
           </a>
         </nav>
 
         <!-- Botón Menú Móvil -->
         <button id="mobile-menu-btn" type="button" class="lg:hidden text-white p-2.5 rounded-xl hover:bg-white/10 transition-colors" aria-label="Abrir menú">
-          <i class="fa-solid fa-bars text-xl"></i>
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl transition-transform duration-200"></i>
         </button>
       </div>
     </div>
 
     <!-- Menú Móvil Desplegable -->
     <div id="mobile-menu" class="hidden lg:hidden bg-charcoalLight border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
-      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Inicio</a>
-      <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Catálogo B2B</a>
-      <a href="#beneficios" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Beneficios</a>
-      <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Cotizador B2B</a>
-      <a href="#logistica" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Logística y Cobertura</a>
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium transition-colors">Inicio</a>
+      <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium transition-colors">Catálogo B2B</a>
+      <a href="#beneficios" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium transition-colors">Beneficios</a>
+      <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium transition-colors">Cotizador B2B</a>
+      <a href="#logistica" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium transition-colors">Logística y Cobertura</a>
       <a href="#contacto" class="mobile-link block text-center mt-2 bg-semolina text-charcoal px-4 py-3 rounded-xl font-bold">Solicitar Muestra (1 kg)</a>
     </div>
   </header>
 
   <!-- ==================== 1. HERO SECTION ==================== -->
   <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-24 bg-charcoal bg-editorial-grid text-white overflow-hidden">
-    <div class="absolute top-10 right-0 w-96 h-96 bg-semolina/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 w-80 h-80 bg-terracotta/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="animate-orb absolute top-10 right-0 w-96 h-96 bg-semolina/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="animate-orb absolute bottom-0 left-0 w-80 h-80 bg-terracotta/15 rounded-full blur-3xl pointer-events-none" style="animation-delay: -5s;"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <!-- Texto Principal -->
         <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-semolina/40 text-semolina text-xs font-bold tracking-widest uppercase mb-6">
+          <div class="hero-enter inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-semolina/40 text-semolina text-xs font-bold tracking-widest uppercase mb-6" style="--hero-delay: 80ms;">
             <i class="fa-solid fa-location-dot"></i>
             <span>PROVEEDOR B2B • SAN SALVADOR, EL SALVADOR</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+          <h1 class="hero-enter font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6" style="--hero-delay: 180ms;">
             Pasta fresca artesanal, lista en 3 minutos. <span class="text-semolina italic block mt-1">Del congelador a tu mesa.</span>
           </h1>
 
-          <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-9">
+          <p class="hero-enter text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-9" style="--hero-delay: 300ms;">
             Suministramos pasta fresca ultracongelada sin relleno para <strong class="text-white">restaurantes, bistrós, hoteles boutique y dark kitchens</strong>. Cero merma, control exacto de gramaje y textura de pastificio sin invertir en maquinaria.
           </p>
 
           <!-- Botones CTA -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-semolina hover:bg-semolinaDark text-charcoal font-bold px-7 py-4 rounded-2xl transition-all shadow-xl shadow-semolina/20 hover:-translate-y-0.5">
+          <div class="hero-enter flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4" style="--hero-delay: 420ms;">
+            <a href="#contacto" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-semolina hover:bg-semolinaDark text-charcoal font-bold px-7 py-4 rounded-2xl transition-all shadow-xl shadow-semolina/20 hover:-translate-y-1">
               <i class="fa-solid fa-box-open"></i>
               <span>Solicitar Kit de Degustación (1 kg)</span>
             </a>
-            <a href="#cotizador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-7 py-4 rounded-2xl transition-all hover:-translate-y-0.5">
+            <a href="#cotizador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-7 py-4 rounded-2xl transition-all hover:-translate-y-1 hover:border-semolina/50">
               <i class="fa-solid fa-calculator text-semolina"></i>
               <span>Cotizar Pedido B2B</span>
             </a>
@@ -169,11 +424,11 @@
         </div>
 
         <!-- Tarjeta Visual Editorial de Marca -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-md bg-charcoalLight border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl">
+        <div class="lg:col-span-5 flex justify-center hero-enter" style="--hero-delay: 360ms;">
+          <div class="animate-float-slow relative w-full max-w-md bg-charcoalLight/95 border border-white/15 hover:border-semolina/40 transition-colors duration-500 rounded-3xl p-8 sm:p-10 shadow-2xl">
             <div class="flex justify-center mb-6">
               <!-- Logo KINEKITA (Hero) -->
-              <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="w-full max-w-[250px] h-auto object-contain">
+              <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="w-full max-w-[250px] h-auto object-contain transition-transform duration-500 hover:scale-105">
             </div>
 
             <div class="border-t border-white/10 pt-5 text-center space-y-3">
@@ -182,31 +437,37 @@
                 Abatimiento rápido de temperatura que conserva intacta la elasticidad del gluten y el sabor de la sémola de trigo duro.
               </p>
               <div class="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-400">
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Escalón</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">San Benito</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Santa Elena</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Antiguo Cuscatlán</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:border-semolina/40 hover:text-white transition-colors">Escalón</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:border-semolina/40 hover:text-white transition-colors">San Benito</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:border-semolina/40 hover:text-white transition-colors">Santa Elena</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:border-semolina/40 hover:text-white transition-colors">Antiguo Cuscatlán</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Barra de Métricas Clave -->
+      <!-- Barra de Métricas Clave con contadores animados -->
       <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-semolina">3 min</p>
+        <div class="reveal-up bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/50 hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1" style="--delay: 0ms;">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-semolina">
+            <span class="counter" data-target="3" data-suffix=" min">3 min</span>
+          </p>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Tiempo de regeneración</p>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-white">0%</p>
+        <div class="reveal-up bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/50 hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1" style="--delay: 100ms;">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <span class="counter" data-start="15" data-target="0" data-suffix="%">0%</span>
+          </p>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Merma operativa</p>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
-          <p class="font-serif text-3xl sm:text-4xl font-bold text-semolina">-18 °C</p>
+        <div class="reveal-up bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/50 hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1" style="--delay: 200ms;">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-semolina">
+            <span class="counter" data-start="0" data-target="-18" data-suffix=" °C">-18 °C</span>
+          </p>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Cadena de frío certificada</p>
         </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
+        <div class="reveal-up bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/50 hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1" style="--delay: 300ms;">
           <p class="font-serif text-3xl sm:text-4xl font-bold text-white">$0.95 – $1.25</p>
           <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Costo por porción</p>
         </div>
@@ -215,9 +476,9 @@
   </section>
 
   <!-- ==================== 2. SOLUCIONES PARA COCINAS PROFESIONALES ==================== -->
-  <section id="beneficios" class="py-20 lg:py-28 bg-cream">
+  <section id="beneficios" class="py-20 lg:py-28 bg-cream overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
         <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Enfoque 100% Gastronómico B2B</span>
         <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-4">
           Soluciones para Cocinas Profesionales
@@ -227,10 +488,10 @@
         </p>
       </div>
 
-      <!-- 3 Perfiles de Clientes Ideales -->
+      <!-- 3 Perfiles de Clientes Ideales (entrada en cascada) -->
       <div class="grid md:grid-cols-3 gap-7 mb-16">
-        <div class="reveal bg-white p-8 rounded-3xl border border-charcoal/10 shadow-sm hover:shadow-lg transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
+        <div class="reveal-up card-lift bg-white p-8 rounded-3xl border border-charcoal/10 hover:border-semolina/60 shadow-sm" style="--delay: 0ms;">
+          <div class="card-icon w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
             <i class="fa-solid fa-utensils"></i>
           </div>
           <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Restaurantes Italianos & Trattorias</h3>
@@ -239,8 +500,8 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-8 rounded-3xl border border-charcoal/10 shadow-sm hover:shadow-lg transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
+        <div class="reveal-up card-lift bg-white p-8 rounded-3xl border border-charcoal/10 hover:border-semolina/60 shadow-sm" style="--delay: 130ms;">
+          <div class="card-icon w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
             <i class="fa-solid fa-bell-concierge"></i>
           </div>
           <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Bistrós & Hoteles Boutique</h3>
@@ -249,8 +510,8 @@
           </p>
         </div>
 
-        <div class="reveal bg-white p-8 rounded-3xl border border-charcoal/10 shadow-sm hover:shadow-lg transition-all">
-          <div class="w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
+        <div class="reveal-up card-lift bg-white p-8 rounded-3xl border border-charcoal/10 hover:border-semolina/60 shadow-sm" style="--delay: 260ms;">
+          <div class="card-icon w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
             <i class="fa-solid fa-motorcycle"></i>
           </div>
           <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Dark Kitchens</h3>
@@ -261,11 +522,11 @@
       </div>
 
       <!-- 4 Pilares Operativos -->
-      <div class="reveal bg-creamDark rounded-3xl p-8 sm:p-10 border border-charcoal/10">
+      <div class="reveal-scale bg-creamDark rounded-3xl p-8 sm:p-10 border border-charcoal/10">
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
+          <div class="reveal-up" style="--delay: 80ms;">
             <div class="flex items-center gap-3 mb-3">
-              <span class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-lg">
+              <span class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-lg transition-transform duration-300 hover:scale-110">
                 <i class="fa-solid fa-bolt"></i>
               </span>
               <h4 class="font-bold text-charcoal text-base">Servicio en &lt; 15 min</h4>
@@ -275,9 +536,9 @@
             </p>
           </div>
 
-          <div>
+          <div class="reveal-up" style="--delay: 160ms;">
             <div class="flex items-center gap-3 mb-3">
-              <span class="w-10 h-10 rounded-xl bg-semolina/20 text-semolinaDark flex items-center justify-center text-lg">
+              <span class="w-10 h-10 rounded-xl bg-semolina/20 text-semolinaDark flex items-center justify-center text-lg transition-transform duration-300 hover:scale-110">
                 <i class="fa-solid fa-scale-balanced"></i>
               </span>
               <h4 class="font-bold text-charcoal text-base">Control de Costos</h4>
@@ -287,9 +548,9 @@
             </p>
           </div>
 
-          <div>
+          <div class="reveal-up" style="--delay: 240ms;">
             <div class="flex items-center gap-3 mb-3">
-              <span class="w-10 h-10 rounded-xl bg-basil/15 text-basil flex items-center justify-center text-lg">
+              <span class="w-10 h-10 rounded-xl bg-basil/15 text-basil flex items-center justify-center text-lg transition-transform duration-300 hover:scale-110">
                 <i class="fa-solid fa-piggy-bank"></i>
               </span>
               <h4 class="font-bold text-charcoal text-base">Sin Pastificio Propio</h4>
@@ -299,9 +560,9 @@
             </p>
           </div>
 
-          <div>
+          <div class="reveal-up" style="--delay: 320ms;">
             <div class="flex items-center gap-3 mb-3">
-              <span class="w-10 h-10 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg">
+              <span class="w-10 h-10 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg transition-transform duration-300 hover:scale-110">
                 <i class="fa-solid fa-snowflake"></i>
               </span>
               <h4 class="font-bold text-charcoal text-base">Tecnología de Abatidor</h4>
@@ -316,9 +577,9 @@
   </section>
 
   <!-- ==================== 3. CATÁLOGO B2B DE FORMATOS ==================== -->
-  <section id="catalogo" class="py-20 lg:py-28 bg-white border-y border-charcoal/10">
+  <section id="catalogo" class="py-20 lg:py-28 bg-white border-y border-charcoal/10 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
         <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Venta por Kilogramo • Empaque al Vacío 1 kg y 2.5 kg</span>
         <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-4">
           Catálogo B2B de Formatos
@@ -330,12 +591,12 @@
 
       <div class="grid md:grid-cols-3 gap-8">
         <!-- Producto 1: Sfoglia -->
-        <article class="reveal bg-cream rounded-3xl border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="bg-charcoal p-8 flex items-center justify-center relative">
-            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+        <article class="reveal-up product-card card-lift bg-cream rounded-3xl border border-charcoal/10 overflow-hidden shadow-sm flex flex-col" style="--delay: 0ms;">
+          <div class="bg-charcoal p-8 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md">
               $6.50 – $7.00 / kg
             </span>
-            <svg width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="product-svg" width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="18" y="24" width="108" height="60" rx="6" fill="#D4A351" fill-opacity="0.18" stroke="#D4A351" stroke-width="2.5"/>
               <rect x="26" y="16" width="108" height="60" rx="6" fill="#FAF7F2" stroke="#D4A351" stroke-width="2.5"/>
               <line x1="40" y1="32" x2="120" y2="32" stroke="#D4A351" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -351,7 +612,7 @@
             </p>
             <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
               <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-box text-semolinaDark mr-1.5"></i>1 kg / 2.5 kg</span>
-              <button type="button" onclick="openSpecModal('sfoglia')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-colors">
+              <button type="button" onclick="openSpecModal('sfoglia')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-all hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-file-lines"></i>
                 <span>Ver Ficha Técnica</span>
               </button>
@@ -360,15 +621,15 @@
         </article>
 
         <!-- Producto 2: Fettuccine y Tagliatelle -->
-        <article class="reveal bg-cream rounded-3xl border-2 border-semolina overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col relative">
-          <div class="bg-charcoal p-8 flex items-center justify-center relative">
-            <span class="absolute top-4 left-4 bg-terracotta text-white text-xs font-bold px-3 py-1.5 rounded-full">
+        <article class="reveal-up product-card card-lift bg-cream rounded-3xl border-2 border-semolina overflow-hidden shadow-md flex flex-col relative" style="--delay: 140ms;">
+          <div class="bg-charcoal p-8 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-4 left-4 bg-terracotta text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
               Alta Rotación
             </span>
-            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md">
               $6.50 – $7.00 / kg
             </span>
-            <svg width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="product-svg" width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
               <ellipse cx="72" cy="54" rx="48" ry="29" stroke="#D4A351" stroke-width="4"/>
               <ellipse cx="72" cy="52" rx="37" ry="21" stroke="#FAF7F2" stroke-width="3.5"/>
               <ellipse cx="72" cy="50" rx="26" ry="14" stroke="#D4A351" stroke-width="3"/>
@@ -383,7 +644,7 @@
             </p>
             <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
               <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-scale-balanced text-semolinaDark mr-1.5"></i>6–8 porciones/kg</span>
-              <button type="button" onclick="openSpecModal('fettuccine')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-colors">
+              <button type="button" onclick="openSpecModal('fettuccine')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-all hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-file-lines"></i>
                 <span>Ver Ficha Técnica</span>
               </button>
@@ -392,12 +653,12 @@
         </article>
 
         <!-- Producto 3: Discos y Cuadrados -->
-        <article class="reveal bg-cream rounded-3xl border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-          <div class="bg-charcoal p-8 flex items-center justify-center relative">
-            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+        <article class="reveal-up product-card card-lift bg-cream rounded-3xl border border-charcoal/10 overflow-hidden shadow-sm flex flex-col" style="--delay: 280ms;">
+          <div class="bg-charcoal p-8 flex items-center justify-center relative overflow-hidden">
+            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-md">
               $8.00 – $8.50 / kg
             </span>
-            <svg width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="product-svg" width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="48" cy="54" r="24" fill="#FAF7F2" stroke="#D4A351" stroke-width="3" stroke-dasharray="5 3"/>
               <rect x="76" y="30" width="44" height="44" rx="6" fill="#D4A351" fill-opacity="0.2" stroke="#D4A351" stroke-width="3"/>
               <rect x="84" y="38" width="28" height="28" rx="3" stroke="#FAF7F2" stroke-width="2" stroke-dasharray="4 3"/>
@@ -411,7 +672,7 @@
             </p>
             <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
               <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-wheat-awn text-semolinaDark mr-1.5"></i>Sémola Rimacinata</span>
-              <button type="button" onclick="openSpecModal('discos')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-colors">
+              <button type="button" onclick="openSpecModal('discos')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-all hover:scale-105 active:scale-95">
                 <i class="fa-solid fa-file-lines"></i>
                 <span>Ver Ficha Técnica</span>
               </button>
@@ -424,7 +685,7 @@
 
   <!-- Modal de Ficha Técnica para Chefs -->
   <div id="spec-modal" class="fixed inset-0 z-50 hidden bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-charcoal/10">
+    <div id="spec-modal-card" class="w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-charcoal/10">
       <div class="bg-charcoal text-white px-6 py-5 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-widest text-semolina">Ficha Técnica para Cocina</span>
@@ -462,10 +723,10 @@
         </div>
 
         <div class="flex justify-end gap-3 pt-2">
-          <button type="button" onclick="closeSpecModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50">
+          <button type="button" onclick="closeSpecModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50 transition-colors">
             Cerrar
           </button>
-          <a href="#contacto" onclick="closeSpecModal()" class="px-5 py-2.5 rounded-xl bg-semolina hover:bg-semolinaDark text-charcoal text-sm font-bold transition-colors">
+          <a href="#contacto" onclick="closeSpecModal()" class="btn-shine px-5 py-2.5 rounded-xl bg-semolina hover:bg-semolinaDark text-charcoal text-sm font-bold transition-colors">
             Solicitar Muestra de 1 kg
           </a>
         </div>
@@ -475,8 +736,10 @@
 
   <!-- ==================== 4. COTIZADOR INTERACTIVO B2B ==================== -->
   <section id="cotizador" class="py-20 lg:py-28 bg-charcoal text-white relative overflow-hidden">
+    <div class="animate-orb absolute -top-24 -left-24 w-96 h-96 bg-semolina/10 rounded-full blur-3xl pointer-events-none"></div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
         <span class="text-xs font-bold uppercase tracking-widest text-semolina">Herramienta Comercial para Compras</span>
         <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">
           Cotizador Interactivo B2B
@@ -486,25 +749,25 @@
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
         <!-- Controles del Cotizador -->
-        <div class="lg:col-span-7 bg-charcoalLight border border-white/10 rounded-3xl p-6 sm:p-8 space-y-7">
+        <div class="lg:col-span-7 reveal-left bg-charcoalLight border border-white/10 rounded-3xl p-6 sm:p-8 space-y-7">
           <!-- 1. Formato -->
           <div>
             <label class="block text-xs font-bold text-semolina uppercase tracking-widest mb-3">
               1. Selecciona el Formato
             </label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="format-selector">
-              <button type="button" data-format="Fettuccine y Tagliatelle" class="format-btn active p-3.5 rounded-2xl border-2 border-semolina bg-semolina/10 text-left transition-all">
+              <button type="button" data-format="Fettuccine y Tagliatelle" class="format-btn active p-3.5 rounded-2xl border-2 border-semolina bg-semolina/10 text-left transition-all hover:-translate-y-0.5">
                 <p class="font-bold text-white text-xs sm:text-sm">Fettuccine / Tagliatelle</p>
               </button>
-              <button type="button" data-format="Láminas Sfoglia" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+              <button type="button" data-format="Láminas Sfoglia" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all hover:-translate-y-0.5">
                 <p class="font-bold text-white text-xs sm:text-sm">Láminas Sfoglia</p>
               </button>
-              <button type="button" data-format="Discos y Cuadrados" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+              <button type="button" data-format="Discos y Cuadrados" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all hover:-translate-y-0.5">
                 <p class="font-bold text-white text-xs sm:text-sm">Discos / Cuadrados</p>
               </button>
-              <button type="button" data-format="Mix de Formatos" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+              <button type="button" data-format="Mix de Formatos" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all hover:-translate-y-0.5">
                 <p class="font-bold text-white text-xs sm:text-sm">Mix de Formatos</p>
               </button>
             </div>
@@ -516,11 +779,11 @@
               2. Tipo de Masa
             </label>
             <div class="grid sm:grid-cols-2 gap-3.5">
-              <button type="button" data-dough="clasica" class="dough-btn active p-4 rounded-2xl border-2 border-semolina bg-semolina/10 text-left transition-all">
+              <button type="button" data-dough="clasica" class="dough-btn active p-4 rounded-2xl border-2 border-semolina bg-semolina/10 text-left transition-all hover:-translate-y-0.5">
                 <p class="font-bold text-white text-sm">Clásica (Harina Fuerte y Huevo)</p>
                 <p class="text-xs text-semolina mt-1">$6.50 – $7.00 USD / kg</p>
               </button>
-              <button type="button" data-dough="rimacinata" class="dough-btn p-4 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+              <button type="button" data-dough="rimacinata" class="dough-btn p-4 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all hover:-translate-y-0.5">
                 <p class="font-bold text-white text-sm">100% Sémola Rimacinata</p>
                 <p class="text-xs text-gray-400 mt-1">$8.00 – $8.50 USD / kg</p>
               </button>
@@ -533,23 +796,23 @@
               <label for="kg-slider" class="text-xs font-bold text-semolina uppercase tracking-widest">
                 3. Cantidad en Kilogramos (Mínimo 5 kg)
               </label>
-              <div class="flex items-center gap-2 bg-charcoal px-3 py-1.5 rounded-xl border border-white/15">
+              <div class="flex items-center gap-2 bg-charcoal px-3 py-1.5 rounded-xl border border-white/15 focus-within:border-semolina transition-colors">
                 <input id="kg-input" type="number" min="5" max="100" value="15" class="w-16 bg-transparent text-right font-bold text-white text-lg focus:outline-none">
                 <span class="text-sm text-gray-400 font-semibold">kg</span>
               </div>
             </div>
             <input id="kg-slider" type="range" min="5" max="100" value="15" class="w-full">
             <div class="flex flex-wrap gap-2 mt-4">
-              <button type="button" onclick="setKg(5)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-colors">
+              <button type="button" onclick="setKg(5)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-all active:scale-95">
                 5 kg (Mínimo)
               </button>
-              <button type="button" onclick="setKg(15)" class="text-xs px-3 py-1.5 rounded-lg bg-semolina/20 hover:bg-semolina/30 border border-semolina/40 text-semolina font-semibold transition-colors">
+              <button type="button" onclick="setKg(15)" class="text-xs px-3 py-1.5 rounded-lg bg-semolina/20 hover:bg-semolina/30 border border-semolina/40 text-semolina font-semibold transition-all active:scale-95">
                 15 kg (Recurrente)
               </button>
-              <button type="button" onclick="setKg(30)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-colors">
+              <button type="button" onclick="setKg(30)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-all active:scale-95">
                 30 kg
               </button>
-              <button type="button" onclick="setKg(50)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-colors">
+              <button type="button" onclick="setKg(50)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-all active:scale-95">
                 50 kg
               </button>
             </div>
@@ -557,11 +820,11 @@
         </div>
 
         <!-- Panel de Resultados en Tiempo Real -->
-        <div class="lg:col-span-5 bg-gradient-to-br from-semolina/20 via-charcoalLight to-charcoalLight border border-semolina/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div class="lg:col-span-5 reveal-right bg-gradient-to-br from-semolina/20 via-charcoalLight to-charcoalLight border border-semolina/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between" style="--delay: 120ms;">
           <div>
             <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
               <span class="text-xs font-bold uppercase tracking-widest text-semolina">Resumen de Cotización</span>
-              <span id="calc-tier-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-basil text-white">Contrato Recurrente</span>
+              <span id="calc-tier-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-basil text-white transition-colors duration-300">Contrato Recurrente</span>
             </div>
 
             <div class="space-y-4">
@@ -583,7 +846,7 @@
               </div>
               <div class="pt-4 border-t border-white/15 flex items-baseline justify-between">
                 <span class="text-base font-bold text-white">Total Estimado</span>
-                <span id="calc-total" class="font-serif text-4xl font-bold text-semolina">$97.50</span>
+                <span id="calc-total" class="font-serif text-4xl font-bold text-semolina inline-block">$97.50</span>
               </div>
             </div>
           </div>
@@ -598,7 +861,7 @@
               </p>
             </div>
 
-            <button id="send-quote-btn" type="button" class="w-full bg-semolina hover:bg-semolinaDark text-charcoal font-bold py-4 px-5 rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2.5">
+            <button id="send-quote-btn" type="button" class="btn-shine w-full bg-semolina hover:bg-semolinaDark text-charcoal font-bold py-4 px-5 rounded-2xl transition-all shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
               <i class="fa-brands fa-whatsapp text-lg"></i>
               <span>Llevar cotización a Solicitud / WhatsApp</span>
             </button>
@@ -609,11 +872,11 @@
   </section>
 
   <!-- ==================== 5. CALIDAD, PROCESO Y COBERTURA ==================== -->
-  <section id="logistica" class="py-20 lg:py-28 bg-cream">
+  <section id="logistica" class="py-20 lg:py-28 bg-cream overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         <!-- Calidad y Materias Primas -->
-        <div class="lg:col-span-6 reveal">
+        <div class="lg:col-span-6 reveal-left">
           <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Calidad y Cadena de Frío</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-5">
             Ingredientes Seleccionados y Proceso en Frío Certificado
@@ -623,8 +886,8 @@
           </p>
 
           <div class="space-y-4">
-            <div class="flex items-start gap-4 bg-white p-5 rounded-2xl border border-charcoal/10 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg shrink-0">
+            <div class="card-lift flex items-start gap-4 bg-white p-5 rounded-2xl border border-charcoal/10 shadow-sm">
+              <div class="card-icon w-11 h-11 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg shrink-0">
                 <i class="fa-solid fa-truck-fast"></i>
               </div>
               <div>
@@ -635,8 +898,8 @@
               </div>
             </div>
 
-            <div class="flex items-start gap-4 bg-white p-5 rounded-2xl border border-charcoal/10 shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg shrink-0">
+            <div class="card-lift flex items-start gap-4 bg-white p-5 rounded-2xl border border-charcoal/10 shadow-sm">
+              <div class="card-icon w-11 h-11 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg shrink-0">
                 <i class="fa-brands fa-whatsapp"></i>
               </div>
               <div>
@@ -650,9 +913,9 @@
         </div>
 
         <!-- Tarjeta Estilizada de Cobertura en San Salvador -->
-        <div class="lg:col-span-6 reveal">
+        <div class="lg:col-span-6 reveal-right" style="--delay: 140ms;">
           <div class="bg-charcoal text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
-            <div class="absolute -top-12 -right-12 w-48 h-48 bg-semolina/15 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="animate-orb absolute -top-12 -right-12 w-48 h-48 bg-semolina/15 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="flex items-center justify-between mb-6">
               <div>
@@ -669,29 +932,41 @@
             </p>
 
             <div class="grid grid-cols-2 gap-3.5 mb-7">
-              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+              <div class="bg-white/5 border border-semolina/30 hover:border-semolina hover:bg-white/10 transition-all duration-300 rounded-2xl p-4 flex items-center gap-3">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-semolina opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-semolina"></span>
+                </span>
                 <div>
                   <p class="font-bold text-sm text-white">Colonia Escalón</p>
                   <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
                 </div>
               </div>
-              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+              <div class="bg-white/5 border border-semolina/30 hover:border-semolina hover:bg-white/10 transition-all duration-300 rounded-2xl p-4 flex items-center gap-3">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-semolina opacity-75" style="animation-delay: 0.4s;"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-semolina"></span>
+                </span>
                 <div>
                   <p class="font-bold text-sm text-white">San Benito</p>
                   <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
                 </div>
               </div>
-              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+              <div class="bg-white/5 border border-semolina/30 hover:border-semolina hover:bg-white/10 transition-all duration-300 rounded-2xl p-4 flex items-center gap-3">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-semolina opacity-75" style="animation-delay: 0.8s;"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-semolina"></span>
+                </span>
                 <div>
                   <p class="font-bold text-sm text-white">Santa Elena</p>
                   <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
                 </div>
               </div>
-              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
-                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+              <div class="bg-white/5 border border-semolina/30 hover:border-semolina hover:bg-white/10 transition-all duration-300 rounded-2xl p-4 flex items-center gap-3">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-semolina opacity-75" style="animation-delay: 1.2s;"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-semolina"></span>
+                </span>
                 <div>
                   <p class="font-bold text-sm text-white">Antiguo Cuscatlán</p>
                   <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
@@ -710,9 +985,9 @@
   </section>
 
   <!-- ==================== 6. CONTACTO Y KIT DE DEGUSTACIÓN ==================== -->
-  <section id="contacto" class="py-20 lg:py-28 bg-creamDark">
+  <section id="contacto" class="py-20 lg:py-28 bg-creamDark overflow-hidden">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-3xl border border-charcoal/10 shadow-xl overflow-hidden reveal">
+      <div class="reveal-scale bg-white rounded-3xl border border-charcoal/10 shadow-xl overflow-hidden">
         <div class="grid lg:grid-cols-12">
           <!-- Información lateral -->
           <div class="lg:col-span-5 bg-charcoal text-white p-8 sm:p-10 flex flex-col justify-between">
@@ -753,18 +1028,18 @@
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label for="chef-name" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Nombre del Chef / Encargado *</label>
-                  <input id="chef-name" type="text" required placeholder="Ej. Chef Alejandro Rivas" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm">
+                  <input id="chef-name" type="text" required placeholder="Ej. Chef Alejandro Rivas" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm transition-all">
                 </div>
                 <div>
                   <label for="business-name" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Restaurante / Hotel *</label>
-                  <input id="business-name" type="text" required placeholder="Ej. Osteria San Benito" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm">
+                  <input id="business-name" type="text" required placeholder="Ej. Osteria San Benito" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm transition-all">
                 </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label for="zone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Zona *</label>
-                  <select id="zone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm bg-white">
+                  <select id="zone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm bg-white transition-all">
                     <option value="Colonia Escalón">Colonia Escalón</option>
                     <option value="San Benito">San Benito</option>
                     <option value="Santa Elena">Santa Elena</option>
@@ -774,7 +1049,7 @@
                 </div>
                 <div>
                   <label for="interest-format" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Formato de Interés *</label>
-                  <select id="interest-format" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm bg-white">
+                  <select id="interest-format" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm bg-white transition-all">
                     <option value="Fettuccine y Tagliatelle">Fettuccine y Tagliatelle (Nidos)</option>
                     <option value="Láminas Sfoglia">Láminas Rectangulares (Sfoglia)</option>
                     <option value="Discos y Cuadrados">Discos y Cuadrados Precortados</option>
@@ -785,15 +1060,15 @@
 
               <div>
                 <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Teléfono / WhatsApp *</label>
-                <input id="phone" type="tel" required placeholder="Ej. +503 7000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm">
+                <input id="phone" type="tel" required placeholder="Ej. +503 7000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm transition-all">
               </div>
 
               <div>
                 <label for="comments" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Comentarios o Detalle de Cotización</label>
-                <textarea id="comments" rows="3" placeholder="Indícanos horario sugerido para visita o volumen semanal estimado..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm resize-none"></textarea>
+                <textarea id="comments" rows="3" placeholder="Indícanos horario sugerido para visita o volumen semanal estimado..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm resize-none transition-all"></textarea>
               </div>
 
-              <button type="submit" class="w-full bg-charcoal hover:bg-charcoalLight text-semolina font-bold py-4 rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2.5">
+              <button type="submit" class="btn-shine w-full bg-charcoal hover:bg-charcoalLight text-semolina font-bold py-4 rounded-2xl transition-all shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
                 <i class="fa-solid fa-paper-plane"></i>
                 <span>Solicitar Kit de Degustación (1 kg)</span>
               </button>
@@ -824,15 +1099,15 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
         <!-- Marca -->
-        <div>
+        <div class="reveal-up" style="--delay: 0ms;">
           <!-- Logo KINEKITA (Footer) -->
-          <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="h-10 w-auto object-contain mb-3">
+          <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="h-10 w-auto object-contain mb-3 transition-transform duration-300 hover:scale-105">
           <p class="font-serif italic text-semolina text-base mb-2">«Del congelador a tu mesa»</p>
           <p class="text-xs text-gray-400">San Salvador, El Salvador</p>
         </div>
 
         <!-- Enlaces Rápidos -->
-        <div>
+        <div class="reveal-up" style="--delay: 100ms;">
           <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Enlaces Rápidos</h4>
           <ul class="space-y-2 text-sm">
             <li><a href="#catalogo" class="hover:text-semolina transition-colors">Catálogo B2B por Kilogramo</a></li>
@@ -844,7 +1119,7 @@
         </div>
 
         <!-- Horarios de Despacho -->
-        <div>
+        <div class="reveal-up" style="--delay: 200ms;">
           <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Horarios de Despacho</h4>
           <ul class="space-y-2 text-sm">
             <li><i class="fa-solid fa-truck text-semolina mr-2"></i>Rutas fijas: Lunes, Miércoles y Viernes</li>
@@ -894,30 +1169,115 @@
     </div>
 
     <!-- Botón Flotante -->
-    <button id="toggle-wa-btn" type="button" class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105 ml-auto" aria-label="Abrir WhatsApp Business">
+    <button id="toggle-wa-btn" type="button" class="wa-pulse w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 ml-auto" aria-label="Abrir WhatsApp Business">
       <i class="fa-brands fa-whatsapp"></i>
     </button>
   </div>
 
   <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
   <script>
-    // 1. Menú móvil
+    // 1. Barra de progreso de scroll + Navbar dinámica
+    const scrollProgress = document.getElementById('scroll-progress');
+    const mainHeader = document.getElementById('main-header');
+
+    function handleScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+
+      if (scrollTop > 24) {
+        mainHeader.classList.add('scrolled');
+      } else {
+        mainHeader.classList.remove('scrolled');
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // 2. Resaltar sección activa en el menú superior al bajar
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const currentId = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active-nav', link.getAttribute('href') === `#${currentId}`);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // 3. Menú móvil
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = isHidden
+        ? 'fa-solid fa-bars text-xl transition-transform duration-200'
+        : 'fa-solid fa-xmark text-xl transition-transform duration-200 rotate-90';
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
     document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-xl transition-transform duration-200';
+      });
     });
 
-    // 2. Animaciones de aparición suave
-    const observer = new IntersectionObserver((entries) => {
+    // 4. Animaciones de aparición direccional al bajar (scroll reveal)
+    const revealEls = document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale');
+    const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('active');
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          obs.unobserve(entry.target);
+        }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    // 3. Modales de Ficha Técnica por Producto
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // 5. Contadores numéricos animados en las métricas del Hero
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const start = parseFloat(el.dataset.start ?? 0);
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1100;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(start + (target - start) * eased);
+          el.textContent = `${current}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = `${target}${suffix}`;
+          }
+        }
+
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    // 6. Modales de Ficha Técnica por Producto con transición suave
     const productSpecs = {
       sfoglia: {
         title: 'Láminas Rectangulares Lisas (Sfoglia)',
@@ -951,19 +1311,26 @@
       document.getElementById('spec-yield').textContent = data.yield;
       specModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => specModal.classList.add('modal-open'));
     }
 
     function closeSpecModal() {
-      specModal.classList.add('hidden');
-      document.body.style.overflow = '';
+      specModal.classList.remove('modal-open');
+      setTimeout(() => {
+        specModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 240);
     }
 
     closeSpecBtn.addEventListener('click', closeSpecModal);
     specModal.addEventListener('click', (e) => {
       if (e.target === specModal) closeSpecModal();
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !specModal.classList.contains('hidden')) closeSpecModal();
+    });
 
-    // 4. Cotizador Interactivo B2B en Tiempo Real
+    // 7. Cotizador Interactivo B2B en Tiempo Real
     let selectedFormat = 'Fettuccine y Tagliatelle';
     let selectedDough = 'clasica';
     let selectedKg = 15;
@@ -972,8 +1339,15 @@
     const kgInput = document.getElementById('kg-input');
     const formatBtns = document.querySelectorAll('.format-btn');
     const doughBtns = document.querySelectorAll('.dough-btn');
+    const totalEl = document.getElementById('calc-total');
 
-    function updateCalculator() {
+    function pulseTotal() {
+      totalEl.classList.remove('value-pop');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('value-pop');
+    }
+
+    function updateCalculator(animate = false) {
       const isRecurrent = selectedKg >= 15;
       let pricePerKg = 7.00;
 
@@ -987,7 +1361,6 @@
       const portions = Math.round((selectedKg * 1000) / 135);
       const costPerPortion = total / portions;
 
-      // Empaque recomendado (bolsas de 2.5 kg y 1 kg)
       let packagingText = '';
       if (selectedKg >= 10 && selectedKg % 2.5 === 0) {
         packagingText = `${selectedKg / 2.5} bolsas de 2.5 kg`;
@@ -1003,15 +1376,17 @@
       document.getElementById('calc-portions').textContent = `${portions} platos`;
       document.getElementById('calc-cost-portion').textContent = `$${costPerPortion.toFixed(2)} USD`;
       document.getElementById('calc-packaging').textContent = packagingText;
-      document.getElementById('calc-total').textContent = `$${total.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+
+      if (animate) pulseTotal();
 
       const badge = document.getElementById('calc-tier-badge');
       if (isRecurrent) {
         badge.textContent = 'Contrato Recurrente';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-basil text-white';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-basil text-white transition-colors duration-300';
       } else {
         badge.textContent = 'Pedido Estándar';
-        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-semolina text-charcoal';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-semolina text-charcoal transition-colors duration-300';
       }
     }
 
@@ -1019,7 +1394,7 @@
       selectedKg = Math.max(5, Math.min(100, val));
       kgSlider.value = selectedKg;
       kgInput.value = selectedKg;
-      updateCalculator();
+      updateCalculator(true);
     }
 
     kgSlider.addEventListener('input', (e) => setKg(parseInt(e.target.value, 10)));
@@ -1028,7 +1403,7 @@
       if (!isNaN(val)) {
         selectedKg = Math.max(5, Math.min(100, val));
         kgSlider.value = selectedKg;
-        updateCalculator();
+        updateCalculator(true);
       }
     });
 
@@ -1041,7 +1416,7 @@
         btn.classList.remove('border', 'border-white/15', 'bg-white/5');
         btn.classList.add('border-2', 'border-semolina', 'bg-semolina/10');
         selectedFormat = btn.dataset.format;
-        updateCalculator();
+        updateCalculator(true);
       });
     });
 
@@ -1054,11 +1429,11 @@
         btn.classList.remove('border', 'border-white/15', 'bg-white/5');
         btn.classList.add('border-2', 'border-semolina', 'bg-semolina/10');
         selectedDough = btn.dataset.dough;
-        updateCalculator();
+        updateCalculator(true);
       });
     });
 
-    updateCalculator();
+    updateCalculator(false);
 
     // Llevar cotización al formulario de contacto
     document.getElementById('send-quote-btn').addEventListener('click', () => {
@@ -1073,7 +1448,7 @@
       document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // 5. Formulario de Contacto y Kit de Degustación
+    // 8. Formulario de Contacto y Kit de Degustación
     const contactForm = document.getElementById('contact-form');
     const formSuccess = document.getElementById('form-success');
     const successDetails = document.getElementById('success-details');
@@ -1096,15 +1471,17 @@
 
       contactForm.classList.add('hidden');
       formSuccess.classList.remove('hidden');
+      formSuccess.classList.add('widget-open');
     });
 
     newRequestBtn.addEventListener('click', () => {
       contactForm.reset();
       formSuccess.classList.add('hidden');
+      formSuccess.classList.remove('widget-open');
       contactForm.classList.remove('hidden');
     });
 
-    // 6. Widget Flotante de WhatsApp Business
+    // 9. Widget Flotante de WhatsApp Business
     const toggleWaBtn = document.getElementById('toggle-wa-btn');
     const waWidget = document.getElementById('wa-widget');
     const closeWaBtn = document.getElementById('close-wa-btn');
@@ -1112,7 +1489,15 @@
     const waInput = document.getElementById('wa-input');
     const waReplyBox = document.getElementById('wa-reply-box');
 
-    toggleWaBtn.addEventListener('click', () => waWidget.classList.toggle('hidden'));
+    toggleWaBtn.addEventListener('click', () => {
+      const willOpen = waWidget.classList.contains('hidden');
+      waWidget.classList.toggle('hidden');
+      if (willOpen) {
+        waWidget.classList.remove('widget-open');
+        void waWidget.offsetWidth;
+        waWidget.classList.add('widget-open');
+      }
+    });
     closeWaBtn.addEventListener('click', () => waWidget.classList.add('hidden'));
 
     waForm.addEventListener('submit', (e) => {
