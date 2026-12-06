@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINEKITA — Del congelador a tu mesa | Proveedor B2B de Pasta Fresca Ultracongelada</title>
+  <!-- Ícono de pestaña (Favicon) -->
+  <link rel="icon" type="image/png" href="img/logo-kinekita.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#141413',
+            charcoalLight: '#1F1E1C',
+            cream: '#FAF7F2',
+            creamDark: '#F2ECE1',
+            semolina: '#D4A351',
+            semolinaDark: '#B8893A',
+            terracotta: '#B85D3B',
+            basil: '#2E5B3E'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #141413;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animaciones de aparición suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Textura sutil de puntos dorados para fondos oscuros */
+    .bg-editorial-grid {
+      background-image: radial-gradient(rgba(212, 163, 81, 0.09) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Slider personalizado para el cotizador B2B */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #2C2A27;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #D4A351;
+      cursor: pointer;
+      border: 3px solid #141413;
+      box-shadow: 0 2px 10px rgba(212, 163, 81, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-semolina selection:text-charcoal">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo KINEKITA (Navbar) -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none" aria-label="Inicio KINEKITA">
+          <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+          <a href="#inicio" class="hover:text-semolina transition-colors">Inicio</a>
+          <a href="#catalogo" class="hover:text-semolina transition-colors">Catálogo</a>
+          <a href="#beneficios" class="hover:text-semolina transition-colors">Beneficios</a>
+          <a href="#cotizador" class="hover:text-semolina transition-colors">Cotizador B2B</a>
+          <a href="#logistica" class="hover:text-semolina transition-colors">Logística</a>
+          <a href="#contacto" class="bg-semolina text-charcoal hover:bg-semolinaDark px-5 py-2.5 rounded-full font-bold transition-all shadow-lg shadow-semolina/20">
+            Solicitar Muestra
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden text-white p-2.5 rounded-xl hover:bg-white/10 transition-colors" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoalLight border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Inicio</a>
+      <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Catálogo B2B</a>
+      <a href="#beneficios" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Beneficios</a>
+      <a href="#cotizador" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Cotizador B2B</a>
+      <a href="#logistica" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-semolina font-medium">Logística y Cobertura</a>
+      <a href="#contacto" class="mobile-link block text-center mt-2 bg-semolina text-charcoal px-4 py-3 rounded-xl font-bold">Solicitar Muestra (1 kg)</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-24 bg-charcoal bg-editorial-grid text-white overflow-hidden">
+    <div class="absolute top-10 right-0 w-96 h-96 bg-semolina/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-terracotta/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Texto Principal -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-semolina/40 text-semolina text-xs font-bold tracking-widest uppercase mb-6">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>PROVEEDOR B2B • SAN SALVADOR, EL SALVADOR</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+            Pasta fresca artesanal, lista en 3 minutos. <span class="text-semolina italic block mt-1">Del congelador a tu mesa.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-9">
+            Suministramos pasta fresca ultracongelada sin relleno para <strong class="text-white">restaurantes, bistrós, hoteles boutique y dark kitchens</strong>. Cero merma, control exacto de gramaje y textura de pastificio sin invertir en maquinaria.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-semolina hover:bg-semolinaDark text-charcoal font-bold px-7 py-4 rounded-2xl transition-all shadow-xl shadow-semolina/20 hover:-translate-y-0.5">
+              <i class="fa-solid fa-box-open"></i>
+              <span>Solicitar Kit de Degustación (1 kg)</span>
+            </a>
+            <a href="#cotizador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-7 py-4 rounded-2xl transition-all hover:-translate-y-0.5">
+              <i class="fa-solid fa-calculator text-semolina"></i>
+              <span>Cotizar Pedido B2B</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta Visual Editorial de Marca -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md bg-charcoalLight border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl">
+            <div class="flex justify-center mb-6">
+              <!-- Logo KINEKITA (Hero) -->
+              <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="w-full max-w-[250px] h-auto object-contain">
+            </div>
+
+            <div class="border-t border-white/10 pt-5 text-center space-y-3">
+              <p class="font-serif italic text-semolina text-lg">«Del congelador a tu mesa»</p>
+              <p class="text-sm text-gray-300 leading-relaxed">
+                Abatimiento rápido de temperatura que conserva intacta la elasticidad del gluten y el sabor de la sémola de trigo duro.
+              </p>
+              <div class="pt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-400">
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Escalón</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">San Benito</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Santa Elena</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Antiguo Cuscatlán</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Métricas Clave -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-semolina">3 min</p>
+          <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Tiempo de regeneración</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-white">0%</p>
+          <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Merma operativa</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-semolina">-18 °C</p>
+          <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Cadena de frío certificada</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 text-center hover:border-semolina/40 transition-colors">
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-white">$0.95 – $1.25</p>
+          <p class="text-xs sm:text-sm text-gray-300 mt-1 font-medium">Costo por porción</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SOLUCIONES PARA COCINAS PROFESIONALES ==================== -->
+  <section id="beneficios" class="py-20 lg:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Enfoque 100% Gastronómico B2B</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-4">
+          Soluciones para Cocinas Profesionales
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg">
+          Diseñamos nuestros formatos para negocios que buscan elevar la calidad de su carta de pastas con procesos rápidos, rentables y estandarizados.
+        </p>
+      </div>
+
+      <!-- 3 Perfiles de Clientes Ideales -->
+      <div class="grid md:grid-cols-3 gap-7 mb-16">
+        <div class="reveal bg-white p-8 rounded-3xl border border-charcoal/10 shadow-sm hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Restaurantes Italianos & Trattorias</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Obtén la textura auténtica de la pasta fresca artesanal sin asumir el costo de un pastificio propio, maquinaria industrial ni personal dedicado exclusivamente a amasar.
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-8 rounded-3xl border border-charcoal/10 shadow-sm hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-bell-concierge"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Bistrós & Hoteles Boutique</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Despacha platos de alta rotación en horas pico en solo 3 minutos de regeneración, manteniendo una consistencia impecable en cada turno y servicio.
+          </p>
+        </div>
+
+        <div class="reveal bg-white p-8 rounded-3xl border border-charcoal/10 shadow-sm hover:shadow-lg transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-charcoal text-semolina flex items-center justify-center text-2xl mb-5">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Dark Kitchens</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Control estricto de gramaje por porción (125 g – 150 g), cero desperdicio en inventario y velocidad operativa para cumplir tiempos de entrega exigentes.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Pilares Operativos -->
+      <div class="reveal bg-creamDark rounded-3xl p-8 sm:p-10 border border-charcoal/10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-lg">
+                <i class="fa-solid fa-bolt"></i>
+              </span>
+              <h4 class="font-bold text-charcoal text-base">Servicio en &lt; 15 min</h4>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Regeneración directa desde congelado en 3 minutos en agua hirviendo para sacar platos completos en tiempo récord.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-semolina/20 text-semolinaDark flex items-center justify-center text-lg">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </span>
+              <h4 class="font-bold text-charcoal text-base">Control de Costos</h4>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Nidos y láminas estandarizadas que eliminan la merma diaria y te permiten conocer el costo exacto de cada plato.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-basil/15 text-basil flex items-center justify-center text-lg">
+                <i class="fa-solid fa-piggy-bank"></i>
+              </span>
+              <h4 class="font-bold text-charcoal text-base">Sin Pastificio Propio</h4>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Ahorra espacio en cocina, energía y miles de dólares en amasadoras, laminadoras y mantenimiento de equipos.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg">
+                <i class="fa-solid fa-snowflake"></i>
+              </span>
+              <h4 class="font-bold text-charcoal text-base">Tecnología de Abatidor</h4>
+            </div>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Ultracongelación rápida que evita la formación de microcristales grandes de hielo y mantiene intacta la estructura de la masa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CATÁLOGO B2B DE FORMATOS ==================== -->
+  <section id="catalogo" class="py-20 lg:py-28 bg-white border-y border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Venta por Kilogramo • Empaque al Vacío 1 kg y 2.5 kg</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mt-2 mb-4">
+          Catálogo B2B de Formatos
+        </h2>
+        <p class="text-gray-600 text-base sm:text-lg">
+          Pasta fresca sin relleno elaborada con harina de trigo fuerte y sémola de trigo duro. Consulta la ficha técnica de cada formato para tu cocina.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Producto 1: Sfoglia -->
+        <article class="reveal bg-cream rounded-3xl border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="bg-charcoal p-8 flex items-center justify-center relative">
+            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+              $6.50 – $7.00 / kg
+            </span>
+            <svg width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="24" width="108" height="60" rx="6" fill="#D4A351" fill-opacity="0.18" stroke="#D4A351" stroke-width="2.5"/>
+              <rect x="26" y="16" width="108" height="60" rx="6" fill="#FAF7F2" stroke="#D4A351" stroke-width="2.5"/>
+              <line x1="40" y1="32" x2="120" y2="32" stroke="#D4A351" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="40" y1="46" x2="120" y2="46" stroke="#D4A351" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="40" y1="60" x2="120" y2="60" stroke="#D4A351" stroke-width="1.5" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-semolinaDark mb-1">Formato 01</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Láminas Rectangulares Lisas (Sfoglia)</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-1">
+              Láminas calibradas de grosor uniforme, listas para ensamblar lasañas, canelones o realizar cortes manuales de autor según tu menú.
+            </p>
+            <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-box text-semolinaDark mr-1.5"></i>1 kg / 2.5 kg</span>
+              <button type="button" onclick="openSpecModal('sfoglia')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-colors">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Ver Ficha Técnica</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 2: Fettuccine y Tagliatelle -->
+        <article class="reveal bg-cream rounded-3xl border-2 border-semolina overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col relative">
+          <div class="bg-charcoal p-8 flex items-center justify-center relative">
+            <span class="absolute top-4 left-4 bg-terracotta text-white text-xs font-bold px-3 py-1.5 rounded-full">
+              Alta Rotación
+            </span>
+            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+              $6.50 – $7.00 / kg
+            </span>
+            <svg width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="72" cy="54" rx="48" ry="29" stroke="#D4A351" stroke-width="4"/>
+              <ellipse cx="72" cy="52" rx="37" ry="21" stroke="#FAF7F2" stroke-width="3.5"/>
+              <ellipse cx="72" cy="50" rx="26" ry="14" stroke="#D4A351" stroke-width="3"/>
+              <ellipse cx="72" cy="49" rx="14" ry="7" stroke="#FAF7F2" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-semolinaDark mb-1">Formato 02</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Fettuccine y Tagliatelle (Nidos)</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-1">
+              Nidos pre-porcionados de <strong>125 g a 150 g</strong> (6 a 8 porciones exactas por bolsa de 1 kg). Directo del congelador al agua hirviendo en 3 minutos.
+            </p>
+            <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-scale-balanced text-semolinaDark mr-1.5"></i>6–8 porciones/kg</span>
+              <button type="button" onclick="openSpecModal('fettuccine')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-colors">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Ver Ficha Técnica</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Producto 3: Discos y Cuadrados -->
+        <article class="reveal bg-cream rounded-3xl border border-charcoal/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="bg-charcoal p-8 flex items-center justify-center relative">
+            <span class="absolute top-4 right-4 bg-semolina text-charcoal text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+              $8.00 – $8.50 / kg
+            </span>
+            <svg width="144" height="104" viewBox="0 0 144 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="48" cy="54" r="24" fill="#FAF7F2" stroke="#D4A351" stroke-width="3" stroke-dasharray="5 3"/>
+              <rect x="76" y="30" width="44" height="44" rx="6" fill="#D4A351" fill-opacity="0.2" stroke="#D4A351" stroke-width="3"/>
+              <rect x="84" y="38" width="28" height="28" rx="3" stroke="#FAF7F2" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col">
+            <span class="text-xs font-bold uppercase tracking-wider text-semolinaDark mb-1">Formato 03 • Especial</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-3">Discos y Cuadrados Precortados</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mb-6 flex-1">
+              Base artesanal estandarizada (opción <strong>100% sémola rimacinata</strong>) para que cada chef elabore sus propios raviolis o tortellinis manteniendo su receta exclusiva.
+            </p>
+            <div class="pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-gray-500"><i class="fa-solid fa-wheat-awn text-semolinaDark mr-1.5"></i>Sémola Rimacinata</span>
+              <button type="button" onclick="openSpecModal('discos')" class="inline-flex items-center gap-2 text-xs font-bold bg-charcoal hover:bg-terracotta text-white px-4 py-2.5 rounded-xl transition-colors">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Ver Ficha Técnica</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Ficha Técnica para Chefs -->
+  <div id="spec-modal" class="fixed inset-0 z-50 hidden bg-charcoal/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-charcoal/10">
+      <div class="bg-charcoal text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-semolina">Ficha Técnica para Cocina</span>
+          <h3 id="spec-title" class="font-serif text-2xl font-bold mt-0.5"></h3>
+        </div>
+        <button id="close-spec-btn" type="button" class="text-gray-400 hover:text-white p-2 rounded-xl hover:bg-white/10 transition-colors" aria-label="Cerrar ficha técnica">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-7 space-y-5">
+        <p id="spec-desc" class="text-sm text-gray-600 leading-relaxed"></p>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="bg-cream p-4 rounded-2xl border border-charcoal/10">
+            <p class="text-xs font-bold uppercase text-terracotta mb-1"><i class="fa-solid fa-fire-burner mr-1.5"></i>Cocción desde congelado</p>
+            <p id="spec-cook" class="text-sm font-bold text-charcoal"></p>
+          </div>
+          <div class="bg-cream p-4 rounded-2xl border border-charcoal/10">
+            <p class="text-xs font-bold uppercase text-terracotta mb-1"><i class="fa-solid fa-temperature-low mr-1.5"></i>Almacenamiento</p>
+            <p class="text-sm font-bold text-charcoal">-18 °C (Congelador)</p>
+          </div>
+          <div class="bg-cream p-4 rounded-2xl border border-charcoal/10">
+            <p class="text-xs font-bold uppercase text-terracotta mb-1"><i class="fa-solid fa-box-archive mr-1.5"></i>Empaque al vacío</p>
+            <p class="text-sm font-bold text-charcoal">Bolsas de 1 kg y 2.5 kg</p>
+          </div>
+          <div class="bg-cream p-4 rounded-2xl border border-charcoal/10">
+            <p class="text-xs font-bold uppercase text-terracotta mb-1"><i class="fa-solid fa-chart-simple mr-1.5"></i>Rendimiento / kg</p>
+            <p id="spec-yield" class="text-sm font-bold text-charcoal"></p>
+          </div>
+        </div>
+
+        <div class="bg-charcoalLight text-gray-200 text-xs p-4 rounded-2xl flex items-start gap-3">
+          <i class="fa-solid fa-barcode text-semolina text-base mt-0.5"></i>
+          <span>Incluye <strong>etiqueta térmica con trazabilidad de lote</strong>, fecha de producción y guía rápida de regeneración en agua hirviendo con sal.</span>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeSpecModal()" class="px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-sm font-semibold hover:bg-gray-50">
+            Cerrar
+          </button>
+          <a href="#contacto" onclick="closeSpecModal()" class="px-5 py-2.5 rounded-xl bg-semolina hover:bg-semolinaDark text-charcoal text-sm font-bold transition-colors">
+            Solicitar Muestra de 1 kg
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. COTIZADOR INTERACTIVO B2B ==================== -->
+  <section id="cotizador" class="py-20 lg:py-28 bg-charcoal text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-semolina">Herramienta Comercial para Compras</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">
+          Cotizador Interactivo B2B
+        </h2>
+        <p class="text-gray-400 text-base sm:text-lg">
+          Estima tu pedido semanal, costo exacto por porción y condiciones comerciales en tiempo real.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- Controles del Cotizador -->
+        <div class="lg:col-span-7 bg-charcoalLight border border-white/10 rounded-3xl p-6 sm:p-8 space-y-7">
+          <!-- 1. Formato -->
+          <div>
+            <label class="block text-xs font-bold text-semolina uppercase tracking-widest mb-3">
+              1. Selecciona el Formato
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="format-selector">
+              <button type="button" data-format="Fettuccine y Tagliatelle" class="format-btn active p-3.5 rounded-2xl border-2 border-semolina bg-semolina/10 text-left transition-all">
+                <p class="font-bold text-white text-xs sm:text-sm">Fettuccine / Tagliatelle</p>
+              </button>
+              <button type="button" data-format="Láminas Sfoglia" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+                <p class="font-bold text-white text-xs sm:text-sm">Láminas Sfoglia</p>
+              </button>
+              <button type="button" data-format="Discos y Cuadrados" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+                <p class="font-bold text-white text-xs sm:text-sm">Discos / Cuadrados</p>
+              </button>
+              <button type="button" data-format="Mix de Formatos" class="format-btn p-3.5 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+                <p class="font-bold text-white text-xs sm:text-sm">Mix de Formatos</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Tipo de Masa -->
+          <div>
+            <label class="block text-xs font-bold text-semolina uppercase tracking-widest mb-3">
+              2. Tipo de Masa
+            </label>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <button type="button" data-dough="clasica" class="dough-btn active p-4 rounded-2xl border-2 border-semolina bg-semolina/10 text-left transition-all">
+                <p class="font-bold text-white text-sm">Clásica (Harina Fuerte y Huevo)</p>
+                <p class="text-xs text-semolina mt-1">$6.50 – $7.00 USD / kg</p>
+              </button>
+              <button type="button" data-dough="rimacinata" class="dough-btn p-4 rounded-2xl border border-white/15 bg-white/5 hover:border-white/30 text-left transition-all">
+                <p class="font-bold text-white text-sm">100% Sémola Rimacinata</p>
+                <p class="text-xs text-gray-400 mt-1">$8.00 – $8.50 USD / kg</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Cantidad en KG -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label for="kg-slider" class="text-xs font-bold text-semolina uppercase tracking-widest">
+                3. Cantidad en Kilogramos (Mínimo 5 kg)
+              </label>
+              <div class="flex items-center gap-2 bg-charcoal px-3 py-1.5 rounded-xl border border-white/15">
+                <input id="kg-input" type="number" min="5" max="100" value="15" class="w-16 bg-transparent text-right font-bold text-white text-lg focus:outline-none">
+                <span class="text-sm text-gray-400 font-semibold">kg</span>
+              </div>
+            </div>
+            <input id="kg-slider" type="range" min="5" max="100" value="15" class="w-full">
+            <div class="flex flex-wrap gap-2 mt-4">
+              <button type="button" onclick="setKg(5)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-colors">
+                5 kg (Mínimo)
+              </button>
+              <button type="button" onclick="setKg(15)" class="text-xs px-3 py-1.5 rounded-lg bg-semolina/20 hover:bg-semolina/30 border border-semolina/40 text-semolina font-semibold transition-colors">
+                15 kg (Recurrente)
+              </button>
+              <button type="button" onclick="setKg(30)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-colors">
+                30 kg
+              </button>
+              <button type="button" onclick="setKg(50)" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-gray-300 transition-colors">
+                50 kg
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Resultados en Tiempo Real -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-semolina/20 via-charcoalLight to-charcoalLight border border-semolina/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+              <span class="text-xs font-bold uppercase tracking-widest text-semolina">Resumen de Cotización</span>
+              <span id="calc-tier-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-basil text-white">Contrato Recurrente</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm text-gray-300">Precio aplicable por kg</span>
+                <span id="calc-price-kg" class="font-serif text-2xl font-bold text-white">$6.50 USD</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm text-gray-300">Porciones totales (135 g prom.)</span>
+                <span id="calc-portions" class="font-serif text-2xl font-bold text-semolina">111 platos</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm text-gray-300">Costo exacto por porción</span>
+                <span id="calc-cost-portion" class="font-serif text-2xl font-bold text-white">$0.88 USD</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm text-gray-300">Empaque recomendado</span>
+                <span id="calc-packaging" class="text-sm font-bold text-gray-200">6 bolsas de 2.5 kg</span>
+              </div>
+              <div class="pt-4 border-t border-white/15 flex items-baseline justify-between">
+                <span class="text-base font-bold text-white">Total Estimado</span>
+                <span id="calc-total" class="font-serif text-4xl font-bold text-semolina">$97.50</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-4">
+            <div class="bg-charcoal/80 rounded-2xl p-4 border border-white/10">
+              <p class="text-xs font-bold text-semolina uppercase tracking-wider mb-1">
+                <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i>Condiciones Comerciales
+              </p>
+              <p id="calc-terms" class="text-xs text-gray-300 leading-relaxed">
+                Pago contra entrega o transferencia en los primeros 3 pedidos. Tras validar historial, <strong>crédito comercial a 15 días</strong> con corte quincenal.
+              </p>
+            </div>
+
+            <button id="send-quote-btn" type="button" class="w-full bg-semolina hover:bg-semolinaDark text-charcoal font-bold py-4 px-5 rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Llevar cotización a Solicitud / WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CALIDAD, PROCESO Y COBERTURA ==================== -->
+  <section id="logistica" class="py-20 lg:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Calidad y Materias Primas -->
+        <div class="lg:col-span-6 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Calidad y Cadena de Frío</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2 mb-5">
+            Ingredientes Seleccionados y Proceso en Frío Certificado
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-7">
+            Trabajamos con proveedores certificados locales para garantizar consistencia en cada lote: <strong>harina de trigo fuerte</strong> de alto contenido proteico, <strong>sémola de trigo duro</strong> y <strong>huevo fresco/pasteurizado</strong>.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4 bg-white p-5 rounded-2xl border border-charcoal/10 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-charcoal text-sm">2 a 3 Rutas Fijas Semanales a -18 °C</h4>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Despacho programado en transporte isotérmico/refrigerado directamente a la puerta de tu cocina en bolsas selladas al vacío de 1 kg y 2.5 kg.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 bg-white p-5 rounded-2xl border border-charcoal/10 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-charcoal text-semolina flex items-center justify-center text-lg shrink-0">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-charcoal text-sm">Reposición Rápida por WhatsApp Business</h4>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                  Pedido mínimo de 5 kg por despacho (o contratos recurrentes de 15–20 kg semanales) con confirmación inmediata.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Estilizada de Cobertura en San Salvador -->
+        <div class="lg:col-span-6 reveal">
+          <div class="bg-charcoal text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-semolina/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-semolina">Cobertura de Despacho</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Área Metropolitana de San Salvador</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-semolina/20 text-semolina flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+            </div>
+
+            <p class="text-sm text-gray-300 mb-6">
+              Nuestras rutas refrigeradas cubren de forma prioritaria los principales corredores gastronómicos:
+            </p>
+
+            <div class="grid grid-cols-2 gap-3.5 mb-7">
+              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">Colonia Escalón</p>
+                  <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
+                </div>
+              </div>
+              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">San Benito</p>
+                  <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
+                </div>
+              </div>
+              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">Santa Elena</p>
+                  <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
+                </div>
+              </div>
+              <div class="bg-white/5 border border-semolina/30 rounded-2xl p-4 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-semolina shrink-0"></span>
+                <div>
+                  <p class="font-bold text-sm text-white">Antiguo Cuscatlán</p>
+                  <p class="text-[11px] text-gray-400">Ruta prioritaria</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-charcoalLight border border-white/10 rounded-2xl p-4 flex items-center justify-between text-xs text-gray-300">
+              <span><i class="fa-solid fa-calendar-check text-semolina mr-2"></i>Despachos: Lunes, Miércoles y Viernes</span>
+              <span class="font-bold text-semolina">-18 °C</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CONTACTO Y KIT DE DEGUSTACIÓN ==================== -->
+  <section id="contacto" class="py-20 lg:py-28 bg-creamDark">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-charcoal/10 shadow-xl overflow-hidden reveal">
+        <div class="grid lg:grid-cols-12">
+          <!-- Información lateral -->
+          <div class="lg:col-span-5 bg-charcoal text-white p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-semolina">Prueba Directa en tu Cocina</span>
+              <h2 class="font-serif text-3xl font-bold mt-2 mb-4">
+                Agenda tu Kit de Degustación
+              </h2>
+              <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                Visitamos a chefs ejecutivos y gerentes de compras para que comprueben el rendimiento y textura de nuestra pasta en su propia línea de calor.
+              </p>
+
+              <ul class="space-y-4 text-sm text-gray-200">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-circle text-semolina mt-0.5"></i>
+                  <span><strong>1 kg de muestra</strong> del formato de tu elección.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-circle text-semolina mt-0.5"></i>
+                  <span><strong>Ficha técnica de cocción</strong> y guía de gramaje.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check-circle text-semolina mt-0.5"></i>
+                  <span>Cotización personalizada según volumen semanal.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/10 text-xs text-gray-400 space-y-1.5">
+              <p><i class="fa-solid fa-clock text-semolina mr-1.5"></i>Atención B2B: Lun – Sáb, 7:00 a.m. – 5:00 p.m.</p>
+              <p><i class="fa-solid fa-location-dot text-semolina mr-1.5"></i>San Salvador, El Salvador</p>
+            </div>
+          </div>
+
+          <!-- Formulario de Solicitud -->
+          <div class="lg:col-span-7 p-8 sm:p-10">
+            <form id="contact-form" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="chef-name" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Nombre del Chef / Encargado *</label>
+                  <input id="chef-name" type="text" required placeholder="Ej. Chef Alejandro Rivas" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm">
+                </div>
+                <div>
+                  <label for="business-name" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Restaurante / Hotel *</label>
+                  <input id="business-name" type="text" required placeholder="Ej. Osteria San Benito" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="zone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Zona *</label>
+                  <select id="zone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm bg-white">
+                    <option value="Colonia Escalón">Colonia Escalón</option>
+                    <option value="San Benito">San Benito</option>
+                    <option value="Santa Elena">Santa Elena</option>
+                    <option value="Antiguo Cuscatlán">Antiguo Cuscatlán</option>
+                    <option value="Otra zona en San Salvador">Otra zona en San Salvador</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="interest-format" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Formato de Interés *</label>
+                  <select id="interest-format" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm bg-white">
+                    <option value="Fettuccine y Tagliatelle">Fettuccine y Tagliatelle (Nidos)</option>
+                    <option value="Láminas Sfoglia">Láminas Rectangulares (Sfoglia)</option>
+                    <option value="Discos y Cuadrados">Discos y Cuadrados Precortados</option>
+                    <option value="Mix de Formatos">Mix de Formatos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Teléfono / WhatsApp *</label>
+                <input id="phone" type="tel" required placeholder="Ej. +503 7000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm">
+              </div>
+
+              <div>
+                <label for="comments" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Comentarios o Detalle de Cotización</label>
+                <textarea id="comments" rows="3" placeholder="Indícanos horario sugerido para visita o volumen semanal estimado..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-semolina focus:ring-2 focus:ring-semolina/30 outline-none text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-charcoal hover:bg-charcoalLight text-semolina font-bold py-4 rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2.5">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Solicitar Kit de Degustación (1 kg)</span>
+              </button>
+            </form>
+
+            <!-- Confirmación Elegante sin Recargar -->
+            <div id="form-success" class="hidden space-y-5">
+              <div class="w-14 h-14 rounded-2xl bg-basil/15 text-basil flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal">¡Solicitud Enviada con Éxito!</h3>
+                <p class="text-sm text-gray-600 mt-1">Nuestro equipo comercial se pondrá en contacto contigo vía WhatsApp Business para coordinar la entrega de tu kit de 1 kg.</p>
+              </div>
+              <div id="success-details" class="bg-cream rounded-2xl p-5 border border-charcoal/10 text-sm space-y-1.5 text-charcoal"></div>
+              <button id="new-request-btn" type="button" class="px-5 py-3 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-colors text-sm">
+                Enviar otra solicitud
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER CORPORATIVO ==================== -->
+  <footer class="bg-charcoal text-gray-400 py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <!-- Marca -->
+        <div>
+          <!-- Logo KINEKITA (Footer) -->
+          <img src="img/logo-kinekita.png" alt="Logo KINEKITA" class="h-10 w-auto object-contain mb-3">
+          <p class="font-serif italic text-semolina text-base mb-2">«Del congelador a tu mesa»</p>
+          <p class="text-xs text-gray-400">San Salvador, El Salvador</p>
+        </div>
+
+        <!-- Enlaces Rápidos -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Enlaces Rápidos</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#catalogo" class="hover:text-semolina transition-colors">Catálogo B2B por Kilogramo</a></li>
+            <li><a href="#beneficios" class="hover:text-semolina transition-colors">Beneficios para Cocinas</a></li>
+            <li><a href="#cotizador" class="hover:text-semolina transition-colors">Cotizador Interactivo</a></li>
+            <li><a href="#logistica" class="hover:text-semolina transition-colors">Cobertura y Cadena de Frío</a></li>
+            <li><a href="#contacto" class="hover:text-semolina transition-colors">Solicitar Kit de Degustación</a></li>
+          </ul>
+        </div>
+
+        <!-- Horarios de Despacho -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Horarios de Despacho</h4>
+          <ul class="space-y-2 text-sm">
+            <li><i class="fa-solid fa-truck text-semolina mr-2"></i>Rutas fijas: Lunes, Miércoles y Viernes</li>
+            <li><i class="fa-solid fa-clock text-semolina mr-2"></i>Entregas: 7:30 a.m. – 3:00 p.m.</li>
+            <li><i class="fa-brands fa-whatsapp text-semolina mr-2"></i>Pedidos semanales por WhatsApp Business</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center sm:flex sm:items-center sm:justify-between text-xs text-gray-500">
+        <p>© 2026 KINEKITA. Todos los derechos reservados.</p>
+        <p class="mt-2 sm:mt-0">Pasta fresca artesanal ultracongelada • Cadena de frío -18 °C</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== WIDGET FLOTANTE WHATSAPP BUSINESS ==================== -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <!-- Caja de Chat Simulado -->
+    <div id="wa-widget" class="hidden mb-3 w-80 bg-white rounded-3xl shadow-2xl border border-charcoal/10 overflow-hidden">
+      <div class="bg-[#075E54] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-lg">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <p class="font-bold text-sm">KINEKITA B2B</p>
+            <p class="text-[11px] text-emerald-200">Pedidos y Reposición Semanal</p>
+          </div>
+        </div>
+        <button id="close-wa-btn" type="button" class="text-white/80 hover:text-white p-1" aria-label="Cerrar chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 bg-[#ECE5DD] space-y-3 text-xs">
+        <div class="bg-white text-charcoal p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
+          ¡Hola! 👋 Bienvenido a <strong>KINEKITA</strong>. ¿Deseas programar tu reposición semanal o agendar un kit de degustación de 1 kg en San Salvador?
+        </div>
+        <div id="wa-reply-box" class="hidden bg-[#DCF8C6] text-charcoal p-3 rounded-2xl rounded-tr-none shadow-sm ml-6 leading-relaxed"></div>
+      </div>
+      <form id="wa-form" class="p-3 bg-white border-t border-gray-200 flex items-center gap-2">
+        <input id="wa-input" type="text" placeholder="Escribe tu pedido o consulta..." class="flex-1 text-xs px-3 py-2.5 rounded-xl bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#25D366]/40">
+        <button type="submit" class="w-9 h-9 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shrink-0 transition-colors" aria-label="Enviar mensaje">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Botón Flotante -->
+    <button id="toggle-wa-btn" type="button" class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105 ml-auto" aria-label="Abrir WhatsApp Business">
+      <i class="fa-brands fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVO ==================== -->
+  <script>
+    // 1. Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Animaciones de aparición suave
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Modales de Ficha Técnica por Producto
+    const productSpecs = {
+      sfoglia: {
+        title: 'Láminas Rectangulares Lisas (Sfoglia)',
+        desc: 'Láminas rectangulares calibradas de pasta fresca ultracongelada, ideales para lasaña, canelones o cortes manuales de autor sin merma.',
+        cook: '3 min en agua hirviendo con sal (o ensamblaje directo en salsa)',
+        yield: '7 a 8 porciones por kg'
+      },
+      fettuccine: {
+        title: 'Fettuccine y Tagliatelle (Nidos)',
+        desc: 'Nidos pre-porcionados de 125 g a 150 g que permiten un control exacto de inventario y servicio ultrarrápido en horas pico.',
+        cook: '3 min directo desde congelado en agua hirviendo con sal',
+        yield: '6 a 8 porciones exactas por kg'
+      },
+      discos: {
+        title: 'Discos y Cuadrados Precortados',
+        desc: 'Base artesanal estandarizada (disponible en 100% sémola rimacinata) para que cada chef elabore raviolis o tortellinis con su relleno exclusivo.',
+        cook: '3 a 4 min en agua hirviendo con sal tras rellenar',
+        yield: '7 a 8 porciones por kg (según relleno)'
+      }
+    };
+
+    const specModal = document.getElementById('spec-modal');
+    const closeSpecBtn = document.getElementById('close-spec-btn');
+
+    function openSpecModal(key) {
+      const data = productSpecs[key];
+      if (!data) return;
+      document.getElementById('spec-title').textContent = data.title;
+      document.getElementById('spec-desc').textContent = data.desc;
+      document.getElementById('spec-cook').textContent = data.cook;
+      document.getElementById('spec-yield').textContent = data.yield;
+      specModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSpecModal() {
+      specModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeSpecBtn.addEventListener('click', closeSpecModal);
+    specModal.addEventListener('click', (e) => {
+      if (e.target === specModal) closeSpecModal();
+    });
+
+    // 4. Cotizador Interactivo B2B en Tiempo Real
+    let selectedFormat = 'Fettuccine y Tagliatelle';
+    let selectedDough = 'clasica';
+    let selectedKg = 15;
+
+    const kgSlider = document.getElementById('kg-slider');
+    const kgInput = document.getElementById('kg-input');
+    const formatBtns = document.querySelectorAll('.format-btn');
+    const doughBtns = document.querySelectorAll('.dough-btn');
+
+    function updateCalculator() {
+      const isRecurrent = selectedKg >= 15;
+      let pricePerKg = 7.00;
+
+      if (selectedDough === 'rimacinata') {
+        pricePerKg = isRecurrent ? 8.00 : 8.50;
+      } else {
+        pricePerKg = isRecurrent ? 6.50 : 7.00;
+      }
+
+      const total = selectedKg * pricePerKg;
+      const portions = Math.round((selectedKg * 1000) / 135);
+      const costPerPortion = total / portions;
+
+      // Empaque recomendado (bolsas de 2.5 kg y 1 kg)
+      let packagingText = '';
+      if (selectedKg >= 10 && selectedKg % 2.5 === 0) {
+        packagingText = `${selectedKg / 2.5} bolsas de 2.5 kg`;
+      } else if (selectedKg >= 10) {
+        const bags25 = Math.floor(selectedKg / 2.5);
+        const rem = selectedKg - (bags25 * 2.5);
+        packagingText = rem > 0 ? `${bags25} bolsas de 2.5 kg + ${rem} kg` : `${bags25} bolsas de 2.5 kg`;
+      } else {
+        packagingText = `${selectedKg} bolsas de 1 kg`;
+      }
+
+      document.getElementById('calc-price-kg').textContent = `$${pricePerKg.toFixed(2)} USD`;
+      document.getElementById('calc-portions').textContent = `${portions} platos`;
+      document.getElementById('calc-cost-portion').textContent = `$${costPerPortion.toFixed(2)} USD`;
+      document.getElementById('calc-packaging').textContent = packagingText;
+      document.getElementById('calc-total').textContent = `$${total.toFixed(2)}`;
+
+      const badge = document.getElementById('calc-tier-badge');
+      if (isRecurrent) {
+        badge.textContent = 'Contrato Recurrente';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-basil text-white';
+      } else {
+        badge.textContent = 'Pedido Estándar';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-semolina text-charcoal';
+      }
+    }
+
+    function setKg(val) {
+      selectedKg = Math.max(5, Math.min(100, val));
+      kgSlider.value = selectedKg;
+      kgInput.value = selectedKg;
+      updateCalculator();
+    }
+
+    kgSlider.addEventListener('input', (e) => setKg(parseInt(e.target.value, 10)));
+    kgInput.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val)) {
+        selectedKg = Math.max(5, Math.min(100, val));
+        kgSlider.value = selectedKg;
+        updateCalculator();
+      }
+    });
+
+    formatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        formatBtns.forEach(b => {
+          b.classList.remove('border-2', 'border-semolina', 'bg-semolina/10');
+          b.classList.add('border', 'border-white/15', 'bg-white/5');
+        });
+        btn.classList.remove('border', 'border-white/15', 'bg-white/5');
+        btn.classList.add('border-2', 'border-semolina', 'bg-semolina/10');
+        selectedFormat = btn.dataset.format;
+        updateCalculator();
+      });
+    });
+
+    doughBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        doughBtns.forEach(b => {
+          b.classList.remove('border-2', 'border-semolina', 'bg-semolina/10');
+          b.classList.add('border', 'border-white/15', 'bg-white/5');
+        });
+        btn.classList.remove('border', 'border-white/15', 'bg-white/5');
+        btn.classList.add('border-2', 'border-semolina', 'bg-semolina/10');
+        selectedDough = btn.dataset.dough;
+        updateCalculator();
+      });
+    });
+
+    updateCalculator();
+
+    // Llevar cotización al formulario de contacto
+    document.getElementById('send-quote-btn').addEventListener('click', () => {
+      const doughName = selectedDough === 'rimacinata' ? '100% Sémola Rimacinata' : 'Clásica (Harina fuerte y huevo)';
+      const total = document.getElementById('calc-total').textContent;
+      const priceKg = document.getElementById('calc-price-kg').textContent;
+
+      document.getElementById('interest-format').value = selectedFormat;
+      document.getElementById('comments').value =
+        `Cotización B2B: ${selectedKg} kg de ${selectedFormat} — Masa ${doughName} (${priceKg}/kg). Total estimado: ${total} USD.`;
+
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // 5. Formulario de Contacto y Kit de Degustación
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    const successDetails = document.getElementById('success-details');
+    const newRequestBtn = document.getElementById('new-request-btn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const chef = document.getElementById('chef-name').value.trim();
+      const business = document.getElementById('business-name').value.trim();
+      const zone = document.getElementById('zone').value;
+      const format = document.getElementById('interest-format').value;
+      const phone = document.getElementById('phone').value.trim();
+
+      successDetails.innerHTML = `
+        <p><strong>Chef / Encargado:</strong> ${chef}</p>
+        <p><strong>Negocio:</strong> ${business} (${zone})</p>
+        <p><strong>Formato de interés:</strong> ${format}</p>
+        <p><strong>WhatsApp / Teléfono:</strong> ${phone}</p>
+      `;
+
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    newRequestBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+
+    // 6. Widget Flotante de WhatsApp Business
+    const toggleWaBtn = document.getElementById('toggle-wa-btn');
+    const waWidget = document.getElementById('wa-widget');
+    const closeWaBtn = document.getElementById('close-wa-btn');
+    const waForm = document.getElementById('wa-form');
+    const waInput = document.getElementById('wa-input');
+    const waReplyBox = document.getElementById('wa-reply-box');
+
+    toggleWaBtn.addEventListener('click', () => waWidget.classList.toggle('hidden'));
+    closeWaBtn.addEventListener('click', () => waWidget.classList.add('hidden'));
+
+    waForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = waInput.value.trim();
+      if (!msg) return;
+      waReplyBox.textContent = msg;
+      waReplyBox.classList.remove('hidden');
+      waInput.value = '';
+    });
+  </script>
+</body>
+</html>
